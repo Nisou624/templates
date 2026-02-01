@@ -15,7 +15,7 @@ tls:
         - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
   certificates:
     - certFile: /run/secrets/traefik_cert
-      keyFile: /run/secrets/traefik_key# Middleware
+      keyFile: /run/secrets/traefik_key # Middleware
 http:
   services:
     traefik:
