@@ -1,0 +1,33 @@
+services:
+  dns:
+    image: ubuntu/bind9:latest
+    container_name: lab-dns
+    ports:
+      - "10.10.10.1:53:53/tcp"
+      - "10.10.10.1:53:53/udp"
+    environment:
+      - BIND9_USER=bind
+    volumes:
+      - ./dns/named.conf:/etc/bind/named.conf
+      - ./ddns.key:/etc/bind/ddns.key
+      - ./dns/db.lab.local:/var/lib/bind/db.lab.local
+      - ./dns/db.10.10.10:/var/lib/db.10.10.10
+      - bind_cache:/var/cache/bind
+    restart: unless-stopped
+
+  dhcp:
+    image: networkboot/dhcpd:latest
+    container_name: lab-dhcp
+    network_mode: "host"
+    volumes:
+      - ./dhcp/dhcpd.conf:/data/dhcpd.conf
+      - ./ddns.key:/data/ddns.key
+      - dhcp_leases:/var/lib/dhcp
+    command: ["vmnet1"]
+    restart: unless-stopped
+    depends_on:
+      - dns
+
+volumes:
+  bind_cache:
+  dhcp_leases:
