@@ -9,7 +9,7 @@
 Traefik uses static and dynamic configurations.
   Static configuration handles the core process settings. It can be either using: 
 - Static file configuration
-- "Command" in your compose file.
+- "command" array in your compose file.
 
 Dynamic configuration dictates how requests are processed. It can be either using:
 - dynamic file configuration
@@ -77,7 +77,7 @@ We enforce strict security policies for HTTPS connections:
 
 The service is deployed as a global agent on the cluster manager nodes.
 
-### [Swarm Mode Settings](https://www.google.com/search?q=https://doc.traefik.io/traefik/providers/docker/%23docker-swarm-mode)
+### [Swarm Mode Settings](https://doc.traefik.io/traefik/providers/docker/%23docker-swarm-mode)
 
 * **Placement:** Constrained to `node.role == manager` to ensure access to the Docker socket.
 * **Mode:** `global` (one instance per manager node).
@@ -110,10 +110,10 @@ services:
     deploy:
       labels:
         - "traefik.enable=true"
-        - "traefik.http.routers.my-app.rule=Host(`app.lab.local`)"
+        - "traefik.http.routers.my-app.rule=Host(`service-name.domain.name`)"
         - "traefik.http.routers.my-app.entrypoints=websecure"
         - "traefik.http.routers.my-app.tls=true"
-        - "traefik.http.services.my-app.loadbalancer.server.port=80"
+        - "traefik.http.services.my-app.loadbalancer.server.port=service-port"
 
 networks:
   traefik_traefik_proxy:
